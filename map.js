@@ -1,8 +1,8 @@
     const places = [
       { id: 'kersafe', name: 'Kerşafê', current: 'Budaklı · Kerşaf · Kafar Shama', lat: 37.378447, lng: 41.350157, notes: { ar: 'أكراد مسلمون ومَحلّمية (عرب مسلمون).', en: 'Muslim Kurds and Mḥallami (Muslim Arabs).', tr: 'Müslüman Kürtler ve Mhallamiler (Müslüman Araplar).' } },
       { id: 'dalin', name: 'Dalin', current: 'Sivrice · Dalîn', lat: 37.27675, lng: 41.33569, notes: { ar: 'أكراد مسلمون.', en: 'Muslim Kurds.', tr: 'Müslüman Kürtler.' } },
-      { id: 'enhıl', name: 'Enhıl / Nehile', current: 'Yemişli · Nehile · Anḥil', lat: 37.32806, lng: 41.34167, notes: { ar: 'سريان مسيحيون وأكراد من شيمكان.', en: 'Christian Syriacs and Şemikan Kurds.', tr: 'Hristiyan Süryaniler ve Şemikan Kürtleri.' } },
-      { id: 'bacine', name: 'Bacine / Becenne', current: 'Güven · Bacin · Bajenne', lat: 37.359, lng: 41.390, notes: { ar: 'أكراد إيزيديون من شيمكان.', en: 'Êzidi (Yazidi) Kurds of Şemikan.', tr: 'Şemikan Êzidi Kürtleri.' } },
+      { id: 'enhıl', name: 'Enhıl / Nehile', current: 'Yemişli · Nehile · Anḥil', lat: 37.32806, lng: 41.34167, notes: { ar: 'سريان مسيحيون وأكراد من شمكان.', en: 'Christian Syriacs and Şemikan Kurds.', tr: 'Hristiyan Süryaniler ve Şemikan Kürtleri.' } },
+      { id: 'bacine', name: 'Bacine / Becenne', current: 'Güven · Bacin · Bajenne', lat: 37.359, lng: 41.390, notes: { ar: 'أكراد إيزيديون من شمكان.', en: 'Êzidi (Yazidi) Kurds of Şemikan.', tr: 'Şemikan Êzidi Kürtleri.' } },
       { id: 'barbunis', name: 'Barbunıs', current: 'Pelitli · Barbunis', lat: 37.33213, lng: 41.40036, notes: { ar: 'عرب مسلمون.', en: 'Muslim Arabs.', tr: 'Müslüman Araplar.' } }
     ];
 

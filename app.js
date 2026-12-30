@@ -19,15 +19,15 @@ function setSiteLanguage(language) {
     node.nodeValue = leading + value + trailing;
   }
   const mapNode = document.getElementById('map');
-  if (mapNode) mapNode.setAttribute('aria-label', language === 'ar' ? 'خريطة تفاعلية لمواقع القرى الخمس المرتبطة بشيمكان' : (language === 'tr' ? 'Şemikan ile ilişkili beş köyün etkileşimli haritası' : 'Interactive map of the five villages associated with Şemikan'));
+  if (mapNode) mapNode.setAttribute('aria-label', language === 'ar' ? 'خريطة تفاعلية لمواقع القرى الخمس المرتبطة بشمكان' : (language === 'tr' ? 'Şemikan ile ilişkili beş köyün etkileşimli haritası' : 'Interactive map of the five villages associated with Şemikan'));
   const navNode = document.querySelector('.nav');
   if (navNode) navNode.setAttribute('aria-label', language === 'ar' ? 'التنقل الرئيسي' : (language === 'tr' ? 'Ana gezinme' : 'Main navigation'));
   const langSwitch = document.querySelector('.language-switch');
   if (langSwitch) langSwitch.setAttribute('aria-label', language === 'ar' ? 'اللغة' : (language === 'tr' ? 'Dil' : 'Language'));
-  document.title = language === 'ar' ? 'شيمكان | القرى والعائلات والتاريخ' :
+  document.title = language === 'ar' ? 'شمكان | القرى والعائلات والتاريخ' :
     (language === 'tr' ? 'Şemikan | Köyler, Aileler ve Tarih' : 'Şemikan | Villages, Families and History');
   const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.content = language === 'ar' ? 'شيمكان: القرى والعائلات والتاريخ والذاكرة المحلية في مديات وطور عابدين.' :
+  if (desc) desc.content = language === 'ar' ? 'شمكان: القرى والعائلات والتاريخ والذاكرة المحلية في مديات وطور عابدين.' :
     (language === 'tr' ? 'Şemikan: Midyat ve Tur Abdin’de köyler, aileler, tarih ve yerel hafıza.' : 'Şemikan: villages, families, history and local memory in Midyat and Tur Abdin.');
   document.querySelectorAll('.language-switch button').forEach(button => {
     const selected = button.dataset.lang === language;
