@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#f4f1e9" name="theme-color"/>
+<meta content="شيمكان: القرى والعائلات والتاريخ والذاكرة المحلية في مديات وطور عابدين." name="description"/>
+<title>شيمكان | القرى والعائلات والتاريخ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="site-header">
+<div class="header-inner">
+<nav aria-label="التنقل الرئيسي" class="nav">
+<a href="#map-section">الخريطة</a>
+<a href="#villages">القرى</a>
+<a href="#families">العائلات</a>
+<a href="#history">التاريخ</a>
+<a href="#heritage">التراث</a>
+<a href="#contact">تواصل</a>
+<a href="#sources">المصادر</a>
+</nav>
+<div class="language-switch" role="group" aria-label="Language">
+<button type="button" data-lang="ar" class="active" aria-pressed="true">AR</button>
+<button type="button" data-lang="tr" aria-pressed="false">TR</button>
+<button type="button" data-lang="en" aria-pressed="false">ENG</button>
+</div>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+  <div class="hero-copy">
+    <div class="eyebrow">مديات · طور عابدين · ماردين</div>
+    <h1>شيمكان <span class="latin">Şemika</span></h1>
+    <p class="hero-lead">من ذاكرة أهل شيمكا، أسماء القرى والبيوت والحكايات التي تناقلتها العائلات جيلاً بعد جيل.</p>
+    <div class="hero-actions">
+      <a href="#villages">تعرّف على القرى <span>↙</span></a>
+      <a href="#families">العائلات والبيوت <span>↙</span></a>
+    </div>
+  </div>
+  <aside class="hero-note" aria-label="قرى شيمكان الخمس">
+    <div class="hero-note-top"><span>ŞEMIKA</span></div>
+    <h2>قرى شيمكان</h2>
+    <div class="hero-villages">
+      <span>Kerşafê</span><span>Dalin</span><span>Enhıl</span><span>Bacine</span><span>Barbunıs</span>
+    </div>
+    <div class="hero-note-bottom">منطقة مديات · طور عابدين</div>
+  </aside>
+</div>
+</div>
+</section>
+<section class="section" id="overview">
+<div class="container">
+<div class="section-head">
+<div class="section-index">01</div>
+<div class="section-title">
+<h2>ما المقصود بشيمكان هنا؟</h2>
+<p>شيمكان اسم عشائري معروف في مديات وقرى طور عابدين، ,واله حضور عند أهل المنطقة.</p>
+</div>
+</div>
+<div class="two-col">
+<article class="panel">
+<h3>الاسم وصِيَغه</h3>
+<p>بين أهل المنطقة الاسم المعروف أكثر هو Şemika، وبتنقال كمان Şamikan. وبالكتابات التركية والإنجليزية بتظهر صيغة Şemikan.</p>
+</article>
+<article class="panel">
+<h3>الهوية العشائرية</h3>
+<p>يصف كتاب ألتان تان شيمكان بأنها خمس قرى تضم جماعات كردية وسريانية وعربية، وترتبط بثلاث لغات هي الكردية والسريانية والعربية، وبثلاثة انتماءات دينية هي الإسلام والمسيحية والإيزيدية. وهذا قول تاريخي وليس إحصاء معاصر. <a class="source-ref" href="#src1">[1]</a></p>
+</article>
+</div>
+</div>
+</section>
+<section class="section villages-section" id="villages">
+<div class="container">
+<div class="section-head">
+<div class="section-index">02</div>
+<div class="section-title">
+<h2>قرى شيمكان على الخريطة</h2>
+<p>الخريطة بتجمع القرى الخمس المرتبطة بشيمكان. اضغط على أي اسم حتى تشوف موقع القرية، وبعدها اقرأ تفاصيلها تحت.</p>
+</div>
+</div>
+<div class="map-layout" id="map-section">
+<div aria-label="خريطة تفاعلية لمواقع القرى الخمس المرتبطة بشيمكان" id="map" role="application"></div>
+<aside class="map-side">
+<h3>قرى شيمكان الخمس</h3>
+<p>اضغط على اسم القرية حتى يوصلك مكانها على الخريطة.</p>
+<div class="place-list" id="placeList">
+<button class="place-button" data-place="kersafe"><span class="place-num">01</span><span class="place-name"><strong>Kerşafê</strong><small>Budaklı · Kerşaf · Kafar Shama</small></span><span class="place-arrow">↙</span></button>
+<button class="place-button" data-place="dalin"><span class="place-num">02</span><span class="place-name"><strong>Dalin</strong><small>Sivrice · Dalîn</small></span><span class="place-arrow">↙</span></button>
+<button class="place-button" data-place="enhıl"><span class="place-num">03</span><span class="place-name"><strong>Enhıl / Nehile</strong><small>Yemişli · Nehile · Anḥil</small></span><span class="place-arrow">↙</span></button>
+<button class="place-button" data-place="bacine"><span class="place-num">04</span><span class="place-name"><strong>Bacine / Becenne</strong><small>Güven</small></span><span class="place-arrow">↙</span></button>
+<button class="place-button" data-place="barbunis"><span class="place-num">05</span><span class="place-name"><strong>Barbunıs</strong><small>Pelitli · Barbunis</small></span><span class="place-arrow">↙</span></button>
+</div>
+<div class="map-caption">الخريطة من <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>، والبيانات من <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> وOpenMapTiles.</div>
+</aside>
+</div>
+<div class="village-collection-head"><h3>القرى الخمس</h3><p>وهون تفاصيل كل قرية، اسمها الكردي والاسم التركي المستخدم اليوم، ومعها الحكايات والمعالم والعائلات المعروفة فيها.</p></div>
+<div class="village-grid">
+<article class="village-card featured">
+<span class="card-no">01</span>
+<h3>Kerşafê</h3><div class="alias">Kerşafe · Keferşamı · Kafar Shama</div>
+<div class="village-facts">
+  <div class="village-fact"><small>الاسم التركي الحالي</small><strong>Budaklı</strong></div>
+  <div class="village-fact"><small>عدد السكان المسجل، 2021</small><strong>1,075</strong></div>
+  <div class="village-fact"><small>الاسم السرياني</small><strong>Kafar Shama</strong></div>
+  <div class="village-fact"><small>موقع القرية</small><strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.378447%2C41.350157" target="_blank" rel="noopener">افتح موقع Kerşafê على خرائط Google ↗</a></strong></div>
+</div>
+<p>تقع Budaklı ضمن المنطقة التاريخية Bēth Muḥallam في طور عابدين. وتذكر صفحة القرية أن سكانها يضمون المَحلّمية وأكراداً من عشيرة شيمكان. ويرتبط اسم Keferşamo بكلمة «كفر» التي تعني قرية أو مستوطنة في العربية والسريانية. <a class="source-ref" href="#src12">[11]</a></p>
+<div class="village-history">
+  <h4>محطات من تاريخ القرية</h4>
+  <p>تربط رواية تاريخية Kafar Shama بدير مار كبرئيل، وتذكر أن الإمبراطور البيزنطي أناستاسيوس الأول (491–518) وهبها للدير. وترد في المصادر السريانية أسماء رهبان ارتبطوا بالقرية، منهم Mar Hercala الناسك، وRabban Shim'un الذي عُرف بالخطّ والنَسخ وكان ناشطاً قرابة سنة 1218. <a class="source-ref" href="#src12">[11]</a></p>
+  <p>وتسجل المصادر أحداثاً تاريخية صعبة في أعوام 1394 و1395 و1454. كما وثّق المسح الأثري مساكن محفورة في الصخر وبقايا كنيسة Mor Şarbel شمال القرية. <a class="source-ref" href="#src12">[11]</a> <a class="source-ref" href="#src3">[3]</a></p>
+</div>
+<div class="micro-tags"><span>شيمكان</span><span>كردية وسريانية</span><span>كهوف صخرية</span><span>Mor Şarbel</span></div>
+<div class="village-links"><a href="https://en.wikipedia.org/wiki/Budakl%C4%B1,_Midyat" target="_blank" rel="noopener">صفحة Budaklı في ويكيبيديا ↗</a></div>
+</article>
+
+<article class="village-card">
+<span class="card-no">02</span>
+<h3>Dalin</h3><div class="alias">Dalîn · Daline</div>
+<div class="village-facts">
+  <div class="village-fact"><small>الاسم التركي الحالي</small><strong>Sivrice</strong></div>
+  <div class="village-fact"><small>عدد السكان المسجل، 2021</small><strong>1,633</strong></div>
+  <div class="village-fact"><small>الاسم الكردي</small><strong>Dalîn</strong></div>
+  <div class="village-fact"><small>موقع القرية</small><strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.27675%2C41.33569" target="_blank" rel="noopener">افتح موقع Dalin على خرائط Google ↗</a></strong></div>
+</div>
+<p>تُعرف القرية باسم Dalîn بالكردية، بينما اسمها الإداري التركي Sivrice. ويصفها كتاب ألتان تان بأنها قرية كردية مسلمة ناطقة بالكردية، ويذكرها ضمن القرى الخمس المرتبطة بشيمكان. وتعرضها صفحة ويكيبيديا بوصفها قرية يسكنها أكراد من شيمكان. <a class="source-ref" href="#src1">[1]</a> <a class="source-ref" href="#src13">[12]</a></p>
+<div class="village-history">
+  <h4>العائلات المعروفة في Dalin</h4>
+  <p>يسرد ألتان تان سبعة بيوت عائلية: Mala Bozo، وMala Şemkeçel، وMala Levend، وMala Na'me، وMala Hüso، وMala Şimdi المعروفة أيضاً باسم Agirman، وMala Nebiki. ويذكر الكتاب أن هذه البيوت ترتبط فيما بينها بقرابة أوسع بحسب الرواية التي جمعها. <a class="source-ref" href="#src1">[1]</a></p>
+</div>
+<div class="micro-tags"><span>شيمكان</span><span>كردية</span><span>إسلام</span><span>سبعة بيوت عائلية</span></div>
+<div class="village-links"><a href="https://en.wikipedia.org/wiki/Sivrice,_Midyat" target="_blank" rel="noopener">صفحة Sivrice في ويكيبيديا ↗</a></div>
+</article>
+
+<article class="village-card">
+<span class="card-no">03</span>
+<h3>Enhıl / Nehile</h3><div class="alias">Enhil · Nehile · Anḥil · انحل</div>
+<div class="village-facts">
+  <div class="village-fact"><small>الاسم التركي الحالي</small><strong>Yemişli</strong></div>
+  <div class="village-fact"><small>عدد السكان المسجل، 2021</small><strong>486</strong></div>
+  <div class="village-fact"><small>الاسم السرياني</small><strong>Anḥil · ܐܢܚܠ</strong></div>
+  <div class="village-fact"><small>موقع القرية</small><strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.32806%2C41.34167" target="_blank" rel="noopener">افتح موقع Enhıl على خرائط Google ↗</a></strong></div>
+</div>
+<p>تظهر القرية باسم Nehile بالكردية، وانحل بالعربية، وAnḥil بالسريانية. ويذكر كتاب ألتان تان وجودها ضمن قرى شيمكان، فيما تصفها صفحة ويكيبيديا بأنها تضم سرياناً وأكراداً من شيمكان، بينهم إيزيديون. <a class="source-ref" href="#src1">[1]</a> <a class="source-ref" href="#src14">[13]</a></p>
+<div class="village-history">
+  <h4>الكنائس والتاريخ السرياني</h4>
+  <p>تضم Yemişli كنيستين أرثوذكسيتين سريانيتين هما Mor Quryaqos وMor Eshayo، إضافة إلى ستة مصليات. ويظهر اسم Anḥil في سيرة مار إشعيا الحلبي بصيغة Bā Naḥli. وتذكر السيرة تعميد 630 شخصاً من القرية في يوم واحد، ثم انتقال 60 منهم لبناء دير في وادي Moshok. وتنسب صفحة القرية بناء كنيسة Mor Eshayo إلى القرن الرابع، وتربط كنيسة Mor Quryaqos بالقديس Mor Simeon of the Olives وفق التقليد المحلي. <a class="source-ref" href="#src14">[13]</a></p>
+  <p>برز من القرية رجال دين سريان، منهم Ignatius Simon الذي تولى بطريركية أنطاكية بين 1640 و1653، وBasilius Isaiah الذي كان مافرّياً للشرق نحو 1624–1646، وPhiloxenus Zaytun مطران مديات بين 1851 و1855. ويسجل سجل كنسي سنة 1870 وجود 82 أسرة في القرية. <a class="source-ref" href="#src14">[13]</a></p>
+  <p>في عام 1914 ورد تقدير بوجود 700 سرياني في القرية، وفي 1966 ذُكر 1,306 مسيحيين ناطقين بالتورويو ضمن 200 أسرة. شهدت القرية هجرة سريانية إلى ألمانيا والسويد وسويسرا في أواخر القرن العشرين، ثم عودة بعض العائلات منذ العقد الأول من الألفية. ورُممت كنيستا Mor Quryaqos وMor Eshayo وأعيد افتتاحهما سنة 2010. <a class="source-ref" href="#src14">[13]</a></p>
+</div>
+<div class="micro-tags"><span>سريان</span><span>شيمكان</span><span>كنائس تاريخية</span><span>ستة مصليات</span></div>
+<div class="village-links"><a href="https://en.wikipedia.org/wiki/Yemişli,_Midyat" target="_blank" rel="noopener">صفحة Yemişli في ويكيبيديا ↗</a></div>
+</article>
+
+<article class="village-card">
+<span class="card-no">04</span>
+<h3>Bacine / Becenne</h3><div class="alias">Bacin · Bicin · Bajenne</div>
+<div class="village-facts">
+  <div class="village-fact"><small>الاسم التركي الحالي</small><strong>Güven</strong></div>
+  <div class="village-fact"><small>عدد السكان المسجل، 2021</small><strong>67</strong></div>
+  <div class="village-fact"><small>الأسماء المحلية والتاريخية</small><strong>Bacin · Bicin · Bajenne</strong></div>
+  <div class="village-fact"><small>موقع القرية</small><strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.359%2C41.390" target="_blank" rel="noopener">افتح موقع Bacine على خرائط Google ↗</a></strong></div>
+</div>
+<p>اسمها الإداري التركي Güven، وتظهر في الاستعمال الكردي باسم Bacin أو Bicin، كما يرد الاسم التاريخي Bajenne. تقع على مسافة تقارب 8 كيلومترات جنوب مركز مديات. ويصفها كتاب ألتان تان بأنها قرية إيزيدية كردية، وتذكر صفحة ويكيبيديا أن سكانها من أكراد شيمكان الإيزيديين. <a class="source-ref" href="#src1">[1]</a> <a class="source-ref" href="#src15">[14]</a></p>
+<div class="village-history">
+  <h4>الهجرة والذاكرة الإيزيدية</h4>
+  <p>شهدت القرية هجرة واسعة خلال ثمانينيات القرن العشرين، خصوصاً إلى ألمانيا، وبحلول التسعينيات لم يبقَ فيها سوى عدد قليل من كبار السن. وفي 2014 استقبلت عائلات إيزيدية لجأت من هجمات تنظيم داعش. وتضم القرية معبداً إيزيدياً معروفاً باسم Bacin Ezidi Temple. <a class="source-ref" href="#src15">[14]</a></p>
+  <p>وتذكر المصادر تبايناً دينياً بين قريتي شيمكان المتجاورتين: شيمكان في Güven إيزيديون، بينما شيمكان في Dalîn / Sivrice مسلمون. <a class="source-ref" href="#src15">[14]</a></p>
+</div>
+<div class="micro-tags"><span>شيمكان</span><span>كردية</span><span>إيزيدية</span><span>معبد إيزيدي</span></div>
+<div class="village-links"><a href="https://en.wikipedia.org/wiki/G%C3%BCven,_Midyat" target="_blank" rel="noopener">صفحة Güven في ويكيبيديا ↗</a></div>
+</article>
+
+<article class="village-card">
+<span class="card-no">05</span>
+<h3>Barbunıs</h3><div class="alias">Barbums · Barbunis · بربونس</div>
+<div class="village-facts">
+  <div class="village-fact"><small>الاسم التركي الحالي</small><strong>Pelitli</strong></div>
+  <div class="village-fact"><small>عدد السكان المسجل، 2021</small><strong>311</strong></div>
+  <div class="village-fact"><small>الاسم العربي</small><strong>بربونس · Barbunis</strong></div>
+  <div class="village-fact"><small>موقع القرية</small><strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.33213%2C41.40036" target="_blank" rel="noopener">افتح موقع Barbunıs على خرائط Google ↗</a></strong></div>
+</div>
+<p>اسمها الإداري التركي Pelitli، ويظهر اسمها المحلي بصيغ Barbunıs وBarbums، كما تكتب Barbunis في بعض المراجع العربية. يصفها كتاب ألتان تان بأنها قرية عربية مسلمة ناطقة بالعربية، وتصفها صفحة ويكيبيديا بأنها قرية يسكنها عرب. <a class="source-ref" href="#src1">[1]</a> <a class="source-ref" href="#src16">[15]</a></p>
+<div class="village-history">
+  <h4>الاسم والسياق المحلي</h4>
+  <p>يرد اسم Barbunis في معجم اللهجة المحلمية المتداولة في مديات، وهو ما يربط الاسم بسياق العربية المحلمية المحلية. وتظهر Pelitli ضمن القرى الخمس المرتبطة بشيمكان في كتاب ألتان تان وتقرير الفيلم الوثائقي الذي صُوّر سنة 2013. <a class="source-ref" href="#src1">[1]</a> <a class="source-ref" href="#src2">[2]</a> <a class="source-ref" href="#src16">[15]</a></p>
+</div>
+<div class="micro-tags"><span>عربية</span><span>إسلام</span><span>Barbunıs</span></div>
+<div class="village-links"><a href="https://en.wikipedia.org/wiki/Pelitli,_Midyat" target="_blank" rel="noopener">صفحة Pelitli في ويكيبيديا ↗</a></div>
+</article>
+</div>
+</section>
+<section class="section" id="families">
+<div class="container">
+<div class="section-head">
+<div class="section-index">04</div>
+<div class="section-title">
+<h2>العائلات والبيوت</h2>
+<p>هون أسماء البيوت والعائلات المعروفة في شيمكا، مع الفروع والحكايات المرتبطة بكل بيت. رتبناها بشكل واضح حتى تقدر تقرأها مباشرة. <a class="source-ref" href="#src1">[1]</a></p>
+</div>
+</div>
+<div class="family-grid" id="familyGrid">
+<article class="family-card">
+<div class="family-heading"><span class="family-title"><strong>Mala Mirzo</strong><small>Kerşafê · Budaklı</small></span></div>
+<div class="family-body">
+<p>يسرد الكتاب أربعة بيوت أو فروع تحت هذا الاسم:</p>
+<ul><li>Mala Ali Sofi، ويذكر المؤلف أنها مرتبطة بـ Mala Nehroz.</li><li>Mala Sılo.</li><li>Mala Xelile Melek.</li><li>Mala Segvan.</li></ul>
+</div>
+</article>
+<article class="family-card">
+<div class="family-heading"><span class="family-title"><strong>Mala Guhişkan</strong><small>Kerşafê · رواية أصل عائلي</small></span></div>
+<div class="family-body">
+<p>يذكر الكتاب أن أصل العائلة يعود إلى عشيرة Omerka، وأن أصل Omerka من العراق.</p>
+</div>
+</article>
+<article class="family-card">
+<div class="family-heading"><span class="family-title"><strong>Mala Şemlo</strong><small>Kerşafê · انتقال من مديات بحسب الرواية</small></span></div>
+<div class="family-body"><p>يذكر الكتاب أن عائلة Mala Şemlo جاءت من مديات.</p></div>
+</article>
+<article class="family-card">
+<div class="family-heading"><span class="family-title"><strong>Mala Reşşe</strong><small>Kerşafê · ارتباط بـ Nehroz</small></span></div>
+<div class="family-body"><p>يربط الكتاب عائلة Mala Reşşe بعائلة Mala Nehroz.</p></div>
+</article>
+<article class="family-card">
+<div class="family-heading"><span class="family-title"><strong>Mala Şa'li</strong><small>Kerşafê · فرعان</small></span></div>
+<div class="family-body">
+<p>يقول الكتاب إن العائلة تنقسم إلى فرعين من أبناء العمومة، ويربطهما بقرابة مع Mala Mehmedo في مديات.</p>
+<ul><li>Mala Köse.</li><li>Mala Zere.</li></ul>
+</div>
+</article>
+<article class="family-card">
+<div class="family-heading"><span class="family-title"><strong>عائلات Dalin</strong><small>Sivrice · سبعة أسماء في الكتاب</small></span></div>
+<div class="family-body">
+<ul><li>Mala Bozo.</li><li>Mala Şemkeçel.</li><li>Mala Levend.</li><li>Mala Na'me.</li><li>Mala Hüso.</li><li>Mala Şimdi، ويضع الكتاب بجانبها Agirman.</li><li>Mala Nebiki.</li></ul>
+</div>
+</article>
+</div>
+<h3 style="font-size:20px;margin:36px 0 8px">العائلتان المرتبطتان بمركز مديات</h3>
+<p style="color:var(--muted);font-size:12px;max-width:800px">يربط الكتاب تاريخ شيمكان في مديات بعائلتين مسلمتين كرديتين بارزتين: Mala Nehroz وMala Mehmedo، ويورد أكثر من رواية عن صلة القرابة بينهما. <a class="source-ref" href="#src1">[1]</a></p>
+<div class="lineage-diagram">
+<div class="lineage-node"><strong>Mala Nehroz</strong><small>يربطها الكتاب بفرع Hevêrkî في مركز مديات</small></div>
+<div class="lineage-link"></div>
+<div class="lineage-node"><strong>Mala Mehmedo</strong><small>يربطها الكتاب بفرع Dekşuri في مركز مديات</small></div>
+</div>
+<div class="family-columns">
+<article class="panel">
+<h3>Mala Nehroz</h3>
+<p>يصفها ألتان تان بأنها من العائلات المسلمة الكردية المؤثرة في مديات، ويربطها بقيادة Hevêrkî في مركز المدينة. يذكر أن استقرارها في مديات أسبق من استقرار Mala Mehmedo بستين إلى سبعين سنة تقريباً، بحسب الرواية التي جمعها.</p>
+<p style="margin-top:11px">الأسماء العائلية التي يربطها الكتاب بها:</p>
+<div class="surname-list"><span>Nehrozoğlu</span><span>Kaplan</span><span>Kaplanoğlu</span><span>Ünal</span><span>Çakar</span><span>Ekingen</span><span>Yenigün</span></div>
+<p style="margin-top:13px">ويذكر الكتاب Kenan Nehrozoğlu نائباً عن ماردين بين 1983 و1987، وإيسا إكينغن رئيساً لبلدية مديات بين 1989 و1994. <a class="source-ref" href="#src1">[1]</a></p>
+<p style="margin-top:11px">أما أصل العائلة، فيقدّر الكتاب وصول Nehroz إلى مديات قبل 1750، وينقل عن الدكتور Nail Kul تاريخ 1711. ويذكر أن العائلة جاءت من محيط بحيرة وان إلى Beyazsu وKarasu، ثم انتقل Nehroz إلى مديات بعد تواصله مع Grigo، أحد وجهاء السريان في المدينة. <a class="source-ref" href="#src1">[1]</a></p>
+</article>
+<article class="panel">
+<h3>Mala Mehmedo</h3>
+<p>يقول الكتاب إنها تنتمي إلى شيمكان، وإنها وصلت إلى مديات على الأرجح في أوائل القرن التاسع عشر بعد Mala Nehroz، مع روايات تربط أصلها بمحيط موش أو بحيرة وان. كما يربطها المؤلف بقيادة Dekşuri في مركز مديات.</p>
+<p style="margin-top:11px">الأسماء العائلية التي يذكرها الكتاب:</p>
+<div class="surname-list"><span>Mehmedoğlu</span><span>Midyat</span><span>Bayrı</span><span>Şemikanlı</span><span>Güneş</span><span>Onur</span><span>Aydın</span><span>Ekmen</span><span>Atalay</span></div>
+<p style="margin-top:13px">وتظهر في شجرة العائلة الواردة في الكتاب أسماء Şali وMehmedo وAzizke وReşit وNuri Aziz وZiver. <a class="source-ref" href="#src1">[1]</a></p>
+</article>
+</div>
+<article class="document-block grigo-document">
+<div class="document-inner">
+<div class="document-kicker">من ذاكرة Kerşafê</div>
+<h3>رواية Grigo وتقسيم القرية</h3>
+<p>بين أهل القرية رواية عن Grigo، وهو من وجهاء السريان في مديات. تقول الحكاية إنه ساعد عائلتي Nehroz وMehmed على الاستقرار، وإنه قسّم Kerşafê بينهما، ورُسم الحدّ بحسب الطريق الذي مشى فيه حصانه. نقل ألتان تان هذه الرواية في كتابه عن العشائر والقرى. <a class="source-ref" href="#src1">[1]</a></p>
+</div>
+</article>
+</div>
+</section>
+<section class="section" id="migration">
+<div class="container">
+<div class="section-head">
+<div class="section-index">05</div>
+<div class="section-title">
+<h2>الهجرات والروايات عن الأصل</h2>
+<p>في روايات العائلات، في صلات قديمة بمناطق وان وموش وآغري، ومنها انتقلت بيوت إلى مديات.</p>
+</div>
+</div>
+<div class="migration-band">
+<div><h3>المناطق التي ترد في روايات الهجرة</h3><p>بحسب ألتان تان، يُقال إن الأكراد المسلمين في Dalin وKerşafê وصلوا إلى المنطقة كرعاة متنقلين من الشمال والشرق. وينقل عن روايات محلية صلات بمحيط بحيرة وان ومناطق موش وآغري.</p></div>
+<div class="migration-points"><span>Van / بحيرة وان</span><span>Muş</span><span>Ağrı</span><span>Mazıdağı</span><span>Midyat</span></div>
+</div>
+<div class="two-col" style="margin-top:15px">
+<article class="panel"><h3>شيمكان في موش ومازيداغي</h3><p>يذكر الكتاب أن جماعة باسم Şemika لا تزال موجودة قرب موش، وأن قرية Şemika في Mazıdağı يُقال إنها فرع من العشيرة.  [1]</p></article>
+<article class="panel"><h3>استقرار العائلات في مديات</h3><p>تضع رواية الكتاب استقرار Mala Nehroz في مديات قبل Mala Mehmedo بفترة تقارب 60–70 سنة، مع ترجيح وصول Nehroz في القرن الثامن عشر وMehmedo في أوائل القرن التاسع عشر. تختلف الروايات حول القرابة المباشرة بينهما. <a class="source-ref" href="#src1">[1]</a></p></article>
+</div>
+</div>
+</section>
+<section class="section" id="alliances">
+<div class="container">
+<div class="section-head">
+<div class="section-index">06</div>
+<div class="section-title">
+<h2>شيمكان والتحالفات العشائرية</h2>
+<p>تحالفات مديات تغيّرت مع السنين، وأحياناً كان كل بيت أو فرع قريب من طرف مختلف.</p>
+</div>
+</div>
+<div class="two-col">
+<article class="panel">
+<h3>شو بيقول Ziya Gökalp؟</h3>
+<p>بكتابه عن العشائر الكردية، حطّ Ziya Gökalp شيمكان ضمن عشائر Dekşuri في مديات. وبنفس الوقت، بيشرح إن العشيرة ما كانت كلها على موقف واحد. بحسب وصفه، حوالي نص شيمكان كان مع طرف Dekşuri / Çelebi وقتها. وبعد سنة 1910، زادت الخلافات بين زعماء العشائر، وصارت بعض الفروع والأفراد تنتقل بين التحالفات. <a class="source-ref" href="#src4">[4]</a></p>
+</article>
+<article class="panel">
+<h3>وشو بيقول ألتان تان؟</h3>
+<p>ألتان تان بيركّز على بيوت معيّنة داخل شيمكا. بيذكر إن Mala Nehroz كانت مرتبطة بقيادة Hevêrkî في مركز مديات، بينما Mala Mehmedo كانت مرتبطة بقيادة Dekşuri. يعني ممكن تلاقي بيوت من العشيرة نفسها مرتبطة بتحالفات مختلفة، بحسب الفرع والفترة. <a class="source-ref" href="#src1">[1]</a></p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="history">
+<div class="container">
+<div class="section-head">
+<div class="section-index">07</div>
+<div class="section-title">
+<h2>شخصيات ومحطات من تاريخ شيمكان</h2>
+<p>محطات من تاريخ العائلات والقرى وشخصيات مديات.</p>
+</div>
+</div>
+<div class="timeline">
+<div class="timeline-item"><div class="timeline-date">1700s</div><div class="timeline-content"><strong>استقرار Mala Nehroz في مديات</strong><p>يقدّر ألتان تان وصول العائلة إلى مركز مديات في القرن الثامن عشر، وينقل روايات عن استقرارها قبل Mala Mehmedo بعقود. <a class="source-ref" href="#src1">[1]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1800s</div><div class="timeline-content"><strong>وصول Mala Mehmedo</strong><p>يرجّح الكتاب استقرارها في أوائل القرن التاسع عشر، مع روايات تربط أصلها بموش أو بحيرة وان. <a class="source-ref" href="#src1">[1]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1910+</div><div class="timeline-content"><strong>تبدل التحالفات في مديات</strong><p>بحسب Ziya Gökalp، زادت الخلافات بين زعماء العشائر بعد 1910، وظهرت انقسامات داخلية بين Dekşuri وHevêrkî، وصار بعض الأفراد ينتقلون بين التحالفات. <a class="source-ref" href="#src4">[4]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1915</div><div class="timeline-content"><strong>رواية اللجوء والحماية خلال Seyfo</strong><p>في بيان نشر سنة 2014، تحدث Bozo Bilal Acar، بصفته ممثلاً عن شيمكان، عن استقبال قرى العشيرة لعائلات سريانية هربت من العنف سنة 1915، وإيواء بعض العائلات لها. <a class="source-ref" href="#src7">[7]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1916–21</div><div class="timeline-content"><strong>روايات Aziz Midyat / Azizke Ağa</strong><p>تروي نشرة Mardin Bülten سنة 2020 قصة Aziz Midyat ودوره في حماية جيران سريان خلال 1916–1917، وتذكر مقتله في طريق Savur. كما يورد ألتان تان سيرة Azizke Ağa (1861–1921) وأحداثاً مرتبطة بسنة 1921، وتبقى كل قصة معروضة ضمن مصدرها. <a class="source-ref" href="#src6">[6]</a> <a class="source-ref" href="#src1">[1]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1955–56</div><div class="timeline-content"><strong>Nuri Aziz Midyat</strong><p>يقول الكتاب إن Nuri Aziz تولى رئاسة بلدية مديات بعد فوزه في انتخابات 1955، وتوفي في 26 تموز 1956. هذه التفاصيل مأخوذة من سرد الكتاب العائلي. <a class="source-ref" href="#src1">[1]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1957–61</div><div class="timeline-content"><strong>Zekiye Midyat</strong><p>تولت رئاسة بلدية مديات من 1957 إلى 1961. هذه المدة تظهر في الخطة الاستراتيجية المنشورة على موقع بلدية مديات، كما يذكرها تقرير وثائقي عن شيمكان سنة 2013. <a class="source-ref" href="#src8">[8]</a> <a class="source-ref" href="#src2">[2]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1963–77</div><div class="timeline-content"><strong>Ziver Midyat</strong><p>تسجل قائمة رؤساء البلدية في الخطة الاستراتيجية لبلدية مديات أن Ziver Midyat تولى المنصب بين 1963 و1977. <a class="source-ref" href="#src8">[8]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">1973–79</div><div class="timeline-content"><strong>Sait Mehmetoğlu</strong><p>يذكر ألتان تان أنه مثّل ماردين في مجلس الشيوخ التركي عن حزب العدالة خلال هذه الفترة. <a class="source-ref" href="#src1">[1]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">2013</div><div class="timeline-content"><strong>تصوير وثائقي شيمكان</strong><p>أعلن تقرير محلي عن تصوير وثائقي مدته 20 دقيقة، أُجريت مقابلاته مع كبار السن في مركز مديات والقرى الخمس: Sivrice، Budaklı، Yemişli، Güven، Pelitli. <a class="source-ref" href="#src2">[2]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">2014</div><div class="timeline-content"><strong>بيان مشترك باسم شعوب مديات</strong><p>شارك Bozo Bilal Acar في بيان مشترك مع ممثلين عن المَحلّميين والسريان، وتحدث عن الذاكرة المشتركة واللجوء خلال 1915. <a class="source-ref" href="#src7">[7]</a></p></div></div>
+<div class="timeline-item"><div class="timeline-date">2018–20</div><div class="timeline-content"><strong>المسح الأثري في Budaklı وYemişli</strong><p>أُجري العمل الميداني في 2018–2019 ونُشر تقرير Tahsin Korkut ضمن كتاب مؤتمر سنة 2020. <a class="source-ref" href="#src3">[3]</a></p></div></div>
+</div>
+</div>
+</section>
+<section class="section" id="heritage">
+<div class="container">
+<div class="section-head">
+<div class="section-index">08</div>
+<div class="section-title">
+<h2>Kerşafê والتراث الأثري</h2>
+<p>أقوى توثيق أثري عُثر عليه عن القرية هو مسح Tahsin Korkut المنشور سنة 2020، ضمن بحث غطى قرى Midyat في 2018–2019. <a class="source-ref" href="#src3">[3]</a></p>
+</div>
+</div>
+<div class="heritage-grid">
+<article class="heritage-card">
+<h3>كهوف Budaklı القديمة</h3>
+<p>حدد الباحث مجموعة الكهوف في القسم الشرقي من مركز القرية. ووصفها بأنها مساكن محفورة بالصخر، لكنه لم يحدد تاريخ إنشائها.</p>
+<p>تتكون من حجرات محفورة في الصخر تتصل بممرات رئيسية. استُخدمت بعض الحجرات لاحقاً للتخزين، وقُسمت أجزاء من الممرات بجدران أضافها أصحاب البيوت في مراحل لاحقة.</p>
+<div class="coordinate"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.378447%2C41.350157" target="_blank" rel="noopener">افتح موقع الكهوف على خرائط Google ↗</a></div>
+</article>
+<article class="heritage-card">
+<h3>كنيسة Mor Şarbel</h3>
+<p>تقع شمال القرية فوق تلة، وكانت مهدمة وقت المسح. يذكر الباحث أن وضعها لا يسمح بتحديد تاريخ بنائها أو تقسيم أجزائها. كما سجل وجود صفوف من أحجار الأساس في الجهة الغربية، ورجح بحذر أنها ربما كانت مرتبطة ببرج عزلة أو نسك.</p>
+<p>لا يذكر التقرير وجود قرار تسجيل رسمي للمبنى. وقد لاحظ الباحث استخدام حجارة مشذبة تشذيباً خشناً في البناء.</p>
+<div class="coordinate"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mor+Sarbel+Budakli+Midyat" target="_blank" rel="noopener">ابحث عن كنيسة Mor Şarbel على خرائط Google ↗</a></div>
+</article>
+<article class="heritage-card">
+<h3>كنائس Yemişli المجاورة</h3>
+<p>وثق المسح في Enhil / Yemişli كنيسة Mor Eşayo Holoboyo، التي سجلها مجلس الحماية في 22 تشرين الأول 2015، وذكر أنها خضعت لترميم مفصل سنة 2008. ووثق أيضاً كنيسة Mor Givergis وكنائس ومواقع أخرى في القرية.</p>
+</article>
+<article class="heritage-card">
+<h3>الإطار التاريخي لطور عابدين</h3>
+<p>يقدم الباحث خلفية تاريخية لطور عابدين، من الحضور الآشوري والبيزنطي والفارسي الساساني إلى العهدين الأرتقي والسلجوقي ثم العثماني. كما يذكر انتشار المسيحية في المنطقة منذ القرون الأولى، وظهور معالمها المعمارية بوضوح في القرنين الرابع والخامس.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="community-memory">
+<div class="container">
+<div class="section-head">
+<div class="section-index">09</div>
+<div class="section-title">
+<h2>الذاكرة المشتركة وأحداث 1915</h2>
+<p>المنطقة لم تكن ذات هوية دينية واحدة. وتقدم المصادر المحلية شهادات عن علاقات الجوار والإيواء والتضامن، إلى جانب تاريخ العنف والنزوح في طور عابدين.</p>
+</div>
+</div>
+<div class="panel">
+<h3>بيان Bozo Bilal Acar سنة 2014</h3>
+<p>في تقرير Mardin Life المنشور يوم 24 نيسان 2014، شارك Bozo Bilal Acar، بصفته رئيس Şemikan Halkları Birliği، في بيان مع ممثلين عن المَحلّميين والسريان. وتحدث البيان عن استقبال قرى شيمكان لعائلات سريانية هربت من العنف سنة 1915، وعن إيواء بعض العائلات لها في بيوتها. <a class="source-ref" href="#src7">[7]</a></p>
+</div>
+</div>
+</section>
+<section class="section" id="1995">
+<div class="container">
+<div class="section-head">
+<div class="section-index">10</div>
+<div class="section-title">
+<h2>Kerşafê سنة 1995: ملف المفقودين</h2>
+<p>جزء من التاريخ الحديث للقرية كما وثقته تقارير صحفية ومتابعات حقوقية.</p>
+</div>
+</div>
+<article class="document-block missing-persons-document">
+<div class="document-inner">
+<div class="document-kicker">من التاريخ الحديث للقرية</div>
+<h3>أربعة من أبناء Kerşafê فُقدوا سنة 1995</h3>
+<p>تذكر التقارير الصحفية أن أربعة من أبناء Kerşafê اختفوا بعد استدعائهم إلى مركز الدرك في مديات سنة 1995. ومن وقتها بقيت عائلاتهم تنتظر معرفة مصيرهم. وترد أسماؤهم في التقارير بهذه الصيغ: Mehmet Emin Atuğ أو Atuk، وŞükrü أو Şakir Demir، وHizni Bilmen أو Birmen، وAbdülkadir Demir.</p>
+<p>في كانون الأول 2013، ذكرت Sizin Medya أن المحكمة أجرت كشفاً ميدانياً في القرية ضمن التحقيق، وأن محامي حقوق الإنسان Erdal Kuzu تحدث عن توثيق آثار على بعض المنازل. <a class="source-ref" href="#src9">[9]</a></p>
+<p>وبتقرير نُشر يوم 15 شباط 2024، قالت Haber Erciş إن التحقيق الأوسع، الذي شمل تسعة أشخاص، فُتح سنة 2012 ثم أُغلق بداعي التقادم. واعترضت عائلات المفقودين على القرار، وما زالت تطالب بكشف مصير أبنائها. <a class="source-ref" href="#src10">[10]</a></p>
+</div>
+</article>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+<div class="section-head">
+<div class="section-index">12</div>
+<div class="section-title">
+<h2>تواصل مع كاتب الموقع</h2>
+<p>إذا عندك معلومة عن شيمكان أو قراها، أو صورة قديمة أو اسم من أسماء البيوت، ابعتلنا حتى نضيفها للموقع.</p>
+</div>
+</div>
+<div class="contact-panel contact-direct">
+<div class="contact-label">واتساب فقط</div>
+<h3>ديار</h3>
+<p>للمشاركة أو التواصل، راسل ديار عبر واتساب فقط. اضغط على الرقم لفتح محادثة واتساب:</p>
+<a class="contact-phone" href="https://wa.me/963985494103" target="_blank" rel="noopener" dir="ltr" aria-label="WhatsApp: +963985494103"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.27z"/></svg><span>+963985494103</span></a>
+</div>
+</div>
+</section>
+
+<section class="section" id="sources">
+<div class="container">
+<div class="section-head">
+<div class="section-index">13</div>
+<div class="section-title">
+<h2>المصادر والمراجع</h2>
+<p>الكتب والدراسات والتقارير التي تناولت شيمكان وقرى مديات وطور عابدين.</p>
+</div>
+</div>
+<div class="sources">
+<div class="source-item" id="src1"><span class="source-no">01</span><div class="source-copy"><strong>Altan Tan، Turabidin'den Berriye'ye: Aşiretler, Dinler, Diller, Kültürler</strong><small>2011، Nûbihar Yayınları، 608 صفحة. فصل Şemika ص 153–154، ومباحث Nehroz وMehmedo ص 208–213 تقريباً. بحث ميداني يعتمد مقابلات ومصادر متعددة.</small><a href="https://books.google.com/books?id=70ieEAAAQBAJ" rel="noopener" target="_blank">بيانات الكتاب على Google Books ↗</a> · <a href="https://www.illakitap.com/turabidinden-berriyeye" rel="noopener" target="_blank">بيانات النشر ↗</a></div></div>
+<div class="source-item" id="src2"><span class="source-no">02</span><div class="source-copy"><strong>Şemikan Aşireti'nin Belgesel Filmi Çekildi</strong><small>Sizin Medya، 7 آب 2013. خبر عن الوثائقي ومقابلات كبار السن في القرى الخمس.</small><a href="https://www.sizinmedya.com/semikan-asiretinin-belgesel-filmi-cekildi-11388h.htm" rel="noopener" target="_blank">قراءة التقرير ↗</a></div></div>
+<div class="source-item" id="src3"><span class="source-no">03</span><div class="source-copy"><strong>Tahsin Korkut، Midyat Arkeolojik Yüzey Araştırması</strong><small>ضمن كتاب وقائع مؤتمر Türkoloji، 2020، ص 335–356، خاصة ص 341–344 عن Budaklı وMor Şarbel.</small><a href="https://webportal.yyu.edu.tr/images/content/1622802775_5f9dd0_af6739b8c4804f0b811b8ee0819cdfd5.pdf" rel="noopener" target="_blank">الدراسة ضمن كتاب المؤتمر PDF ↗</a> · <a href="https://avesis.yyu.edu.tr/yayin/b4dd8a71-e7b8-430e-b141-5e38bf456c07/midyat-arkeolojik-yuzey-arastirmasi-baglarbasiarnas-budakli-kersafe-ve-yemisli-enhil-nehile-koyleri" rel="noopener" target="_blank">سجل الجامعة ↗</a></div></div>
+<div class="source-item" id="src4"><span class="source-no">04</span><div class="source-copy"><strong>Ziya Gökalp، Kürt Aşiretleri Hakkında Sosyolojik Tetkikler</strong><small>طبعة 2013، فصل «معلومات مفصلة عن عشائر مديات». مصدر تاريخي لتصنيفات وتحالفات الفترة التي يصفها المؤلف.</small><a href="https://www.kurdipedia.org/docviewer.aspx?book=20220713114106422765&amp;lng=1#page=66" rel="noopener" target="_blank">قراءة النسخة الرقمية ↗</a></div></div>
+<div class="source-item" id="src6"><span class="source-no">05</span><div class="source-copy"><strong>«Bizim aşiretin 5 köyü var...»</strong><small>نشرة Mardin Bülten، 2020. رواية عائلية ومجتمعية عن تنوع القرى وعن Aziz Midyat خلال 1916–1917.</small><a href="https://katalog.genpa.com.tr/uploads/newsletter1/mardin-bulten-08062020.pdf#page=13" rel="noopener" target="_blank">قراءة المقال PDF ↗</a></div></div>
+<div class="source-item" id="src7"><span class="source-no">06</span><div class="source-copy"><strong>Halklardan ve İnançlardan Ortak 24 Nisan Açıklaması</strong><small>Mardin Life، 24 نيسان 2014. بيان مشترك يتضمن تصريح Bozo Bilal Acar بشأن إيواء السريان سنة 1915.</small><a href="https://www.mardinlife.com/yasam/halklardan-ve-inanclardan-ortak-24-nisan-aciklamasi" rel="noopener" target="_blank">قراءة البيان ↗</a></div></div>
+<div class="source-item" id="src8"><span class="source-no">07</span><div class="source-copy"><strong>Midyat Belediyesi، 2025–2029 Stratejik Plan</strong><small>قائمة رؤساء بلدية مديات، وفيها Zekiye Midyat (1957–1961) وZiver Midyat (1963–1977).</small><a href="https://midyat.bel.tr/kurumlar/midyat.bel.tr/Duyuru-Dosyalari/2025_2029-STRATEJIKPLAN.pdf" rel="noopener" target="_blank">الخطة الاستراتيجية PDF ↗</a></div></div>
+<div class="source-item" id="src9"><span class="source-no">08</span><div class="source-copy"><strong>Midyat'ta kayıplar için çalışma</strong><small>Sizin Medya، 5 كانون الأول 2013. متابعة الكشف الميداني في Budaklı / Kerşafê ضمن تحقيق الاختفاء.</small><a href="https://www.sizinmedya.com/midyatta-kayiplar-icin-calisma-12610h.htm" rel="noopener" target="_blank">قراءة التقرير ↗</a></div></div>
+<div class="source-item" id="src10"><span class="source-no">09</span><div class="source-copy"><strong>Kayıp yakınları 'zaman aşımı' kararına tepkili</strong><small>Haber Erciş، 15 شباط 2024. تقرير عن إغلاق التحقيق بداعي التقادم واعتراض عائلات المفقودين.</small><a href="https://www.haberercis.com.tr/kayip-yakinlari-zaman-asimi-kararina-tepkili-nasil-unutacagiz" rel="noopener" target="_blank">قراءة التقرير ↗</a></div></div>
+<div class="source-item" id="src11" style="margin-top:10px"><span class="source-no">10</span><div class="source-copy"><strong>خرائط القرى وإحداثياتها</strong><small>صفحات Mapcarta المبنية على بيانات OpenStreetMap لمواقع Sivrice وYemişli وGüven وPelitli وBudaklı. إحداثية كهوف Budaklı الدقيقة مأخوذة من دراسة Tahsin Korkut.</small><a href="https://mapcarta.com/12946884" rel="noopener" target="_blank">Sivrice ↗</a> · <a href="https://mapcarta.com/12940112" rel="noopener" target="_blank">Yemişli ↗</a> · <a href="https://mapcarta.com/12972274" rel="noopener" target="_blank">Güven ↗</a> · <a href="https://mapcarta.com/12951188" rel="noopener" target="_blank">Pelitli ↗</a> · <a href="https://mapcarta.com/12986690" rel="noopener" target="_blank">Budaklı ↗</a></div></div>
+<div class="source-item" id="src12"><span class="source-no">11</span><div class="source-copy"><strong>Budaklı, Midyat، Wikipedia</strong><small>الاسم الكردي Kerşaf والاسم السرياني Kafar Shama، بيانات السكان لعام 2021، خلفية Bēth Muḥallam، والتاريخ الرهباني للقرية.</small><a href="https://en.wikipedia.org/wiki/Budakl%C4%B1,_Midyat" rel="noopener" target="_blank">صفحة القرية ↗</a></div></div>
+<div class="source-item" id="src13"><span class="source-no">12</span><div class="source-copy"><strong>Sivrice, Midyat، Wikipedia</strong><small>الاسم الكردي Dalîn، بيانات السكان لعام 2021، وانتماء القرية إلى شيمكان.</small><a href="https://en.wikipedia.org/wiki/Sivrice,_Midyat" rel="noopener" target="_blank">صفحة القرية ↗</a></div></div>
+<div class="source-item" id="src14"><span class="source-no">13</span><div class="source-copy"><strong>Yemişli, Midyat، Wikipedia</strong><small>الأسماء Nehile وAnḥil، الكنائس، تاريخ القرية السرياني، الشخصيات الكنسية، والبيانات السكانية التاريخية.</small><a href="https://en.wikipedia.org/wiki/Yemişli,_Midyat" rel="noopener" target="_blank">صفحة القرية ↗</a></div></div>
+<div class="source-item" id="src15"><span class="source-no">14</span><div class="source-copy"><strong>Güven, Midyat، Wikipedia</strong><small>الأسماء Bacin وBicin وBajenne، المجتمع الإيزيدي من شيمكان، الهجرة إلى أوروبا، ومعبد Bacin.</small><a href="https://en.wikipedia.org/wiki/G%C3%BCven,_Midyat" rel="noopener" target="_blank">صفحة القرية ↗</a></div></div>
+<div class="source-item" id="src16"><span class="source-no">15</span><div class="source-copy"><strong>Pelitli, Midyat، Wikipedia</strong><small>الاسم العربي Barbunis، بيانات السكان لعام 2021، والانتماء السكاني للقرية.</small><a href="https://en.wikipedia.org/wiki/Pelitli,_Midyat" rel="noopener" target="_blank">صفحة القرية ↗</a></div></div>
+
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container footer-inner">
+<div><strong>شيمكان · Şemika</strong><p>من ذاكرة القرى والعائلات في مديات وطور عابدين.</p><p style="margin-top:8px">آخر إعداد للمحتوى: 30 كانون الأول 2026.</p></div>
+<div class="footer-mark">Ş</div>
+</div>
+</footer>
+<button aria-label="العودة إلى الأعلى" class="back-top" id="backTop">↑</button>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="translations.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
